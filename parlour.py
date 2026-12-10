@@ -21,6 +21,19 @@ BASE_DIR = Path(__file__).resolve().parent
 IMAGE_DIR = BASE_DIR / "images"
 
 def img(name: str) -> str:
+    candidates = [
+        IMAGE_DIR / name,
+        BASE_DIR / name
+    ]
+
+    for path in candidates:
+        if path.is_file():
+            return str(path)
+
+    st.error(f"Image not found: {name}")
+    return None
+
+
     """Return the local image path and fail clearly if an asset is missing."""
     path = IMAGE_DIR / name
     if not path.exists():
